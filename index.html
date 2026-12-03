@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111711">
+  <title>Mistri Maan Jao — Grout Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Mistri Maan Jao home"><span class="brand-icon">▦</span><span>MISTRI<span class="brand-accent">MAAN JAO</span><small>KAAM BHI, NAAM BHI.</small></span></a>
+    <nav class="nav-links"><a class="active" href="#play">PLAY</a><a href="#toolbox">TOOLBOX</a><a href="#achievements">TROPHIES</a></nav>
+    <div class="top-actions"><div class="wallet"><span>◈</span><b id="coinCount">0</b><small>COINS</small></div><button class="profile-button" id="profileButton"><span class="avatar" id="avatarInitial">M</span><span id="playerName">Mistri</span><span class="chevron">⌄</span></button></div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <div class="welcome-copy">
+        <div class="kicker"><span class="live-dot"></span> THE MISTRI MAAN JAO IS OPEN</div>
+        <h1>GROUT BHAR<br><em>DENGE!</em></h1>
+        <p class="welcome-sub">Seedhi line. Solid finish. <strong>Full mistri energy.</strong></p>
+        <div class="welcome-actions"><a class="primary-button" href="#play">KAAM SHURU KARO <span>↗</span></a><div class="mini-proof"><span class="proof-icon">✦</span><span><b>5 levels</b><small>Ready to conquer</small></span></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="sun-disc"></div><div class="hero-stamp">100%<small>THEKEDAAR<br>APPROVED</small></div>
+        <div class="hero-tiles"><div class="hero-tile"></div><div class="hero-tile"></div><div class="hero-tile"></div><div class="hero-tile"></div><div class="hero-tile"></div><div class="hero-tile"></div><div class="hero-tile"></div><div class="hero-tile"></div><div class="hero-tile"></div></div>
+        <div class="trowel-art"><span class="handle"></span><span class="blade"></span></div>
+        <div class="hero-spark spark-a">✳</div><div class="hero-spark spark-b">✦</div>
+        <div class="hero-caption"><span>FIG. 01</span> THE PERFECT FINISH</div>
+      </div>
+      <div class="hero-bottomline"><span>BUILT FOR THE LOVE OF THE CRAFT</span><span>EST. 2026&nbsp;&nbsp; · &nbsp;&nbsp;INDIA</span></div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="stat"><span class="stat-icon">▣</span><div><small>YOUR RANK</small><b id="rankValue">NAYA MISTRI</b></div></div>
+      <div class="stat"><span class="stat-icon">✦</span><div><small>LEVELS CLEARED</small><b id="levelsCleared">0 / 5</b></div></div>
+      <div class="stat"><span class="stat-icon">◷</span><div><small>BEST TIME</small><b id="bestTime">--:--</b></div></div>
+      <div class="stat"><span class="stat-icon">♛</span><div><small>TOTAL SCORE</small><b id="totalScore">0 PTS</b></div></div>
+    </section>
+
+    <section class="section-heading" id="play"><div><div class="kicker">01 / THE MAIN EVENT</div><h2>CHALO, KAAM PE LAGTE HAIN<span>.</span></h2></div><div class="section-note">Pick your level. Fill every joint.<br>Leave no gap behind.</div></section>
+
+    <section class="game-layout">
+      <aside class="level-panel">
+        <div class="panel-label">JOB SITE <span>● LIVE</span></div>
+        <h3>LEVELS</h3><p class="muted">Har level ek naya challenge.</p>
+        <div id="levelList" class="level-list"></div>
+        <div class="level-tip"><span>💡</span><p><b>Mistri tip</b><br>Saare grout joints ko tap karke fill karo. Clean work gets the best score!</p></div>
+      </aside>
+      <section class="game-card">
+        <div class="game-topline"><div><span class="mode-tag">CLASSIC CONTRACT</span><h3 id="levelTitle">01 — CHHOTI DEEWAR</h3></div><div class="game-tools"><span class="timer">◷ <b id="timer">00:00</b></span><button id="soundToggle" class="icon-button" aria-label="Toggle sound">♫</button><button id="resetButton" class="icon-button" aria-label="Reset level">↻</button></div></div>
+        <p class="game-instruction" id="levelDescription">Gaps ko bhar ke deewar ko ekdum solid bana do.</p>
+        <div class="board-shell"><div class="board" id="board" aria-label="Interactive tile grouting board"></div><div class="board-label left-label">TILE WORK / 001</div><div class="board-label right-label">MISTRI GRADE A</div></div>
+        <div class="game-progress"><div class="progress-meta"><span>CONTRACT PROGRESS</span><b id="progressLabel">0%</b></div><div class="progress-track"><span id="progressBar"></span></div></div>
+        <div class="game-footer"><span id="jointCount">0 / 24 joints filled</span><span class="tool-equipped">TOOL: <b id="toolName">BASIC TROWEL</b></span></div>
+        <div id="completeOverlay" class="complete-overlay hidden"><div class="complete-card"><div class="complete-confetti">✦ ✳ ✦</div><div class="kicker">CONTRACT COMPLETED</div><h3>WAH MISTRI JI!</h3><p>Kaam ekdum first-class hua hai.</p><div class="reward-row"><span>CONTRACT REWARD</span><b id="rewardValue">+100 ◈</b></div><button id="continueButton" class="primary-button">NEXT CONTRACT <span>→</span></button></div></div>
+      </section>
+    </section>
+
+    <section class="lower-grid">
+      <section class="toolbox-section" id="toolbox"><div class="section-heading compact"><div><div class="kicker">02 / YOUR KIT</div><h2>THE TOOLBOX<span>.</span></h2></div><span class="section-note">Better tools. Better finish.</span></section>
+        <div class="tool-grid" id="toolGrid"></div>
+      </section>
+      <section class="achievement-section" id="achievements"><div class="section-heading compact"><div><div class="kicker">03 / YOUR MILESTONES</div><h2>WALL OF FAME<span>.</span></h2></div></section>
+        <div class="achievement-list" id="achievementList"></div>
+      </section>
+    </section>
+
+    <section class="leaderboard-section"><div><div class="kicker">04 / THE LOCAL LEGENDS</div><h2>TOP MISTRIS<span>.</span></h2><p>Your personal bests, saved on this device.</p></div><div class="leaderboard" id="leaderboard"><div class="leader-row"><span>01</span><b>YOU — MISTRI</b><strong>0 PTS</strong></div></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-icon">▦</span><span>MISTRI<span class="brand-accent">MAAN JAO</span><small>KAAM BHI, NAAM BHI.</small></span></a><span>AN ORIGINAL FAN-MADE MINI GAME · NOT AFFILIATED WITH CACOON GAMES</span><span>MADE FOR THE LOVE OF THE CRAFT ✦</span></footer>
+
+  <dialog id="profileDialog" class="profile-dialog"><form method="dialog" id="profileForm"><button class="dialog-close" value="cancel" aria-label="Close">×</button><div class="kicker">YOUR IDENTITY</div><h2>APNA NAAM BATAO.</h2><p>Job site pe sabko naam pata hona chahiye.</p><label for="nameInput">MISTRI NAME</label><input id="nameInput" maxlength="18" placeholder="e.g. Chhotu Mistri" autocomplete="nickname"><button class="primary-button" id="saveProfile" value="default">SAVE PROFILE <span>→</span></button></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
